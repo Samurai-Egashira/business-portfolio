@@ -1,0 +1,40 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding: var(--space-16);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-8);
+}
+
+.background {
+  background: var(--color-background);
+}
+
+.surface {
+  background: var(--color-surface);
+}
+
+.title {
+  color: var(--color-text-primary);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 23px;
+}
+
+.body {
+  color: var(--color-text-secondary);
+  font-size: 14px;
+  line-height: 22px;
+}
+
+@media (min-width: 1024px) {
+  .card {
+    padding: var(--space-16) var(--space-24);
+  }
+
+  .title {
+    font-size: 16px;
+    line-height: 24px;
+  }
+}

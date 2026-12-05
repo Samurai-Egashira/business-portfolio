@@ -1,0 +1,106 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  padding: var(--space-16);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-12);
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-8);
+}
+
+.badge {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8);
+  padding: var(--space-8);
+  background: var(--color-accent-soft);
+  border-radius: var(--radius-8);
+  color: var(--color-text-primary);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 20px;
+}
+
+.badgeLabel {
+  color: var(--color-accent);
+  font-size: 12px;
+}
+
+.title {
+  color: var(--color-text-primary);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 30px;
+}
+
+.columns {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  min-width: 0;
+}
+
+.label {
+  color: var(--color-text-primary);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 22px;
+}
+
+.body {
+  color: var(--color-text-secondary);
+  font-size: 14px;
+  line-height: 23px;
+}
+
+.result .label {
+  color: var(--color-accent);
+}
+
+.result .body {
+  color: var(--color-text-primary);
+}
+
+.body strong {
+  font-weight: 700;
+}
+
+@media (min-width: 1024px) {
+  .card {
+    gap: var(--space-24);
+    padding: var(--space-32);
+  }
+
+  .title {
+    font-size: 26px;
+    line-height: 36px;
+  }
+
+  .columns {
+    flex-direction: row;
+    gap: var(--space-32);
+  }
+
+  .column {
+    flex: 1 1 0;
+  }
+
+  .body {
+    font-size: 15px;
+    line-height: 25px;
+  }
+}

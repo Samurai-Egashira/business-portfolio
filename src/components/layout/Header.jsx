@@ -2,10 +2,11 @@ import { useEffect, useState } from 'react'
 import { NavLink, useLocation } from 'react-router-dom'
 import Container from '../ui/Container'
 import Logo from './Logo'
-import menuIconUrl from '../../assets/icon-menu.svg'
 import styles from './Header.module.css'
 
+// end: 下層ページでは TOP を現在地にしない（パスの完全一致のみ）
 const NAV_ITEMS = [
+  { to: '/', label: 'TOP', end: true },
   { to: '/services', label: '事業内容' },
   { to: '/works', label: '実績' },
   { to: '/about', label: '自己紹介' },
@@ -16,18 +17,23 @@ const navLinkClass = ({ isActive }) => (isActive ? `${styles.link} ${styles.acti
 
 function Header() {
   const { pathname } = useLocation()
-  // メニューを開いたときのパスを保持し、ページが変わったら自動的に閉じた扱いにする
-  const [openedPath, setOpenedPath] = useState(null)
-  const isMenuOpen = openedPath === pathname
+  const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const [prevPathname, setPrevPathname] = useState(pathname)
 
-  const closeMenu = () => setOpenedPath(null)
-  const toggleMenu = () => setOpenedPath(isMenuOpen ? null : pathname)
+  // ページが変わったら（リンク・ブラウザの戻る/進むを含む）メニューを閉じる
+  if (pathname !== prevPathname) {
+    setPrevPathname(pathname)
+    setIsMenuOpen(false)
+  }
+
+  const closeMenu = () => setIsMenuOpen(false)
+  const toggleMenu = () => setIsMenuOpen((open) => !open)
 
   useEffect(() => {
     if (!isMenuOpen) return
 
     const handleKeyDown = (event) => {
-      if (event.key === 'Escape') setOpenedPath(null)
+      if (event.key === 'Escape') setIsMenuOpen(false)
     }
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
@@ -42,7 +48,7 @@ function Header() {
           <ul className={styles.desktopList}>
             {NAV_ITEMS.map((item) => (
               <li key={item.to}>
-                <NavLink to={item.to} className={navLinkClass}>
+                <NavLink to={item.to} end={item.end} className={navLinkClass}>
                   {item.label}
                 </NavLink>
               </li>
@@ -52,34 +58,43 @@ function Header() {
 
         <button
           type="button"
-          className={styles.menuButton}
+          className={isMenuOpen ? `${styles.menuButton} ${styles.open}` : styles.menuButton}
           aria-expanded={isMenuOpen}
           aria-controls="mobile-menu"
           aria-label={isMenuOpen ? 'メニューを閉じる' : 'メニューを開く'}
           onClick={toggleMenu}
         >
-          <img src={menuIconUrl} alt="" width="24" height="24" />
+          {/* 3本線 ⇔ × に変形するアイコン（Figma の icon/menu と同じ寸法） */}
+          <span className={styles.menuIcon} aria-hidden="true">
+            <span className={styles.menuBar} />
+            <span className={styles.menuBar} />
+            <span className={styles.menuBar} />
+          </span>
         </button>
       </Container>
 
-      <nav
-        id="mobile-menu"
-        className={styles.mobileNav}
-        aria-label="メインメニュー"
-        hidden={!isMenuOpen}
-      >
-        <Container>
-          <ul className={styles.mobileList}>
-            {NAV_ITEMS.map((item) => (
-              <li key={item.to}>
-                <NavLink to={item.to} className={navLinkClass} onClick={closeMenu}>
-                  {item.label}
-                </NavLink>
-              </li>
-            ))}
-          </ul>
-        </Container>
-      </nav>
+      {/* パネルがヘッダーの裏から下りてくるように見せるための枠 */}
+      <div className={styles.mobileMenu}>
+        <nav
+          id="mobile-menu"
+          className={isMenuOpen ? `${styles.mobileNav} ${styles.open}` : styles.mobileNav}
+          aria-label="メインメニュー"
+          // 閉じている間はクリック・Tab キーで操作できないようにする
+          inert={!isMenuOpen}
+        >
+          <Container>
+            <ul className={styles.mobileList}>
+              {NAV_ITEMS.map((item, index) => (
+                <li key={item.to} className={styles.mobileItem} style={{ '--item-index': index }}>
+                  <NavLink to={item.to} end={item.end} className={navLinkClass} onClick={closeMenu}>
+                    {item.label}
+                  </NavLink>
+                </li>
+              ))}
+            </ul>
+          </Container>
+        </nav>
+      </div>
     </header>
   )
 }

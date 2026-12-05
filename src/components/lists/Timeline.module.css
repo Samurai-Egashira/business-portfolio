@@ -1,0 +1,44 @@
+.list {
+  max-width: 800px;
+  line-height: 26px;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-16);
+  padding-block: var(--space-16);
+  border-top: 1px solid var(--color-border);
+}
+
+.year {
+  flex-shrink: 0;
+  color: var(--color-accent);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.text {
+  flex: 1 1 0;
+  min-width: 0;
+  color: var(--color-text-secondary);
+  font-size: 15px;
+}
+
+@media (min-width: 1024px) {
+  .list {
+    line-height: 28px;
+  }
+
+  .item {
+    gap: var(--space-24);
+  }
+
+  .year {
+    font-size: 18px;
+  }
+
+  .text {
+    font-size: 16px;
+  }
+}

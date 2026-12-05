@@ -1,0 +1,76 @@
+/*
+ * ステップの間隔 = 余白 + 矢印 + 余白（Figma の配置）
+ * スマホ: 8px + ↓(高さ24px) + 8px / PC: 24px + →(幅20px) + 24px
+ */
+.list {
+  --arrow-size: 24px;
+  --arrow-gap: var(--space-8);
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(var(--arrow-gap) * 2 + var(--arrow-size));
+}
+
+.item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding: var(--space-16);
+  background: var(--color-background);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-8);
+}
+
+.item:not(:last-child)::after {
+  content: '↓';
+  position: absolute;
+  top: calc(100% + 1px + var(--arrow-gap));
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--color-text-secondary);
+  font-size: 16px;
+  line-height: var(--arrow-size);
+}
+
+.title {
+  color: var(--color-text-primary);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 23px;
+}
+
+.body {
+  color: var(--color-text-secondary);
+  font-size: 14px;
+  line-height: 22px;
+}
+
+@media (min-width: 1024px) {
+  .list {
+    --arrow-size: 20px;
+    --arrow-gap: var(--space-24);
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .item {
+    padding: var(--space-24) var(--space-16);
+  }
+
+  .item:not(:last-child)::after {
+    content: '→';
+    top: 50%;
+    left: calc(100% + 1px + var(--arrow-gap));
+    transform: translateY(-50%);
+    width: var(--arrow-size);
+    font-size: 20px;
+    line-height: 30px;
+    text-align: center;
+  }
+
+  .title {
+    font-size: 18px;
+    line-height: 27px;
+  }
+}

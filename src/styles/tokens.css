@@ -79,6 +79,15 @@
   /* フォーカスイン用: 立ち上がりを抑え、時間いっぱいかけてピントを合わせる */
   --motion-easing-focus-in: cubic-bezier(0.45, 0, 0.55, 1);
 
+  /* スマホ用メニューの開閉 */
+  --motion-duration-menu-open: 400ms;
+  --motion-duration-menu-close: 350ms;
+  --motion-duration-menu-item: 300ms;
+  --motion-duration-menu-icon: 300ms;
+  --motion-menu-stagger: 60ms;
+  --motion-menu-offset: 16px;
+  --motion-easing-menu-close: cubic-bezier(0.4, 0, 1, 1);
+
   /* ホバー時のボタン背景（アクセント色を少し暗くしたもの） */
   --color-accent-hover: color-mix(in srgb, var(--color-accent) 82%, #000);
 }

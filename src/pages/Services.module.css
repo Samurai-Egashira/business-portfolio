@@ -1,0 +1,45 @@
+.featureGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-8);
+}
+
+/* 料金について */
+.pricing {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.pricingHeading {
+  color: var(--color-text-primary);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 33px;
+  text-align: center;
+}
+
+/* Figma のスマホ版では本文は左揃え */
+.pricingText {
+  color: var(--color-text-secondary);
+  font-size: 15px;
+  line-height: 26px;
+}
+
+@media (min-width: 1024px) {
+  .featureGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-16) var(--space-24);
+  }
+
+  .pricingHeading {
+    font-size: 26px;
+    line-height: 39px;
+  }
+
+  .pricingText {
+    font-size: 16px;
+    line-height: 27px;
+    text-align: center;
+  }
+}

@@ -7,7 +7,7 @@ import ScrollReveal from '../components/motion/ScrollReveal'
 import ContactCta from '../components/sections/ContactCta'
 import ServiceCard from '../components/cards/ServiceCard'
 import StrengthCard from '../components/cards/StrengthCard'
-import { HERO_COPY_DELAY_MS, STAGGER_MS } from '../constants/motion'
+import { STAGGER_MS, heroDelayStyle } from '../constants/motion'
 import heroImageUrl from '../assets/images/hero-handshake.webp'
 import styles from './Top.module.css'
 
@@ -49,9 +49,6 @@ const STRENGTHS = [
   },
 ]
 
-// ページ読み込み時、キャッチコピー → 説明文 → ボタンの順に表示する
-const heroDelay = (step) => ({ '--motion-delay': `${HERO_COPY_DELAY_MS + STAGGER_MS * step}ms` })
-
 function Top() {
   return (
     <>
@@ -68,13 +65,13 @@ function Top() {
         </div>
         <Container className={styles.heroInner}>
           <div className={styles.heroCopy}>
-            <h1 className={`${styles.heroTitle} motion-focus-in`} style={heroDelay(0)}>
+            <h1 className={`${styles.heroTitle} motion-focus-in`} style={heroDelayStyle(0)}>
               事業側で採用してきた人が、採用を支援します。
             </h1>
-            <p className={`${styles.heroLead} motion-focus-in`} style={heroDelay(1)}>
+            <p className={`${styles.heroLead} motion-focus-in`} style={heroDelayStyle(1)}>
               求人票づくりから面接、入社後の立ち上がりまで。営業の立ち上げや業務改善も、同じ担当者に相談できます。
             </p>
-            <div className={`${styles.heroActions} motion-focus-in`} style={heroDelay(2)}>
+            <div className={`${styles.heroActions} motion-focus-in`} style={heroDelayStyle(2)}>
               <Button to="/contact">まずは相談する（お問い合わせへ）</Button>
               <Button to="/services">事業内容を見る</Button>
             </div>
@@ -134,16 +131,7 @@ function Top() {
         </ScrollReveal>
       </Section>
 
-      <ContactCta
-        variant="top"
-        description={
-          <>
-            まずは現在の状況をお聞かせください。
-            <br className="br-sp" />
-            ※コピーは仮置きです。
-          </>
-        }
-      />
+      <ContactCta variant="top" description="まずは現在の状況をお聞かせください。" />
     </>
   )
 }
