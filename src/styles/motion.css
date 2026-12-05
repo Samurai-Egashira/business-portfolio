@@ -1,0 +1,66 @@
+/*
+ * ページ読み込み時の演出（CSS Animation）
+ * 遅延は style の --motion-delay で指定する（例: style={{ '--motion-delay': '200ms' }}）
+ * 時間は --motion-duration で上書きできる
+ */
+
+/*
+ * フォーカスイン: ぼやけた状態からピントが合って表示される（移動なし）
+ * 終了後に filter: blur(0) を残さないよう、fill-mode は backwards（遅延中のみ開始状態を適用）
+ */
+.motion-focus-in {
+  animation: motion-focus-in var(--motion-duration, var(--motion-duration-hero-title))
+    var(--motion-easing-focus-in) var(--motion-delay, 0ms) backwards;
+}
+
+@keyframes motion-focus-in {
+  from {
+    opacity: 0;
+    filter: blur(var(--motion-blur));
+  }
+
+  to {
+    opacity: 1;
+    filter: none;
+  }
+}
+
+.motion-fade-in {
+  animation: motion-fade-in var(--motion-duration, var(--motion-duration-hero-image)) var(--motion-easing)
+    var(--motion-delay, 0ms) both;
+}
+
+.motion-fade-up {
+  animation: motion-fade-up var(--motion-duration, var(--motion-duration-reveal)) var(--motion-easing)
+    var(--motion-delay, 0ms) both;
+}
+
+@keyframes motion-fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes motion-fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, var(--motion-distance-y), 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-focus-in,
+  .motion-fade-in,
+  .motion-fade-up {
+    animation: none;
+  }
+}

@@ -1,0 +1,21 @@
+.section {
+  padding-block: var(--space-48);
+}
+
+.surface {
+  background: var(--color-surface);
+}
+
+.background {
+  background: var(--color-background);
+}
+
+@media (min-width: 1024px) {
+  .default {
+    padding-block: var(--space-64);
+  }
+
+  .compact {
+    padding-block: var(--space-48);
+  }
+}

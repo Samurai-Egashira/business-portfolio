@@ -1,8 +1,11 @@
+import styles from './ComingSoon.module.css'
+
 function ComingSoon() {
   return (
-    <main>
+    <div className={styles.page}>
+      <title>Coming Soon｜Yuki Sakaki</title>
       <h1>Coming Soon</h1>
-    </main>
+    </div>
   )
 }
 

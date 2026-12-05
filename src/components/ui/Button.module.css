@@ -1,0 +1,65 @@
+.button {
+  position: relative;
+  /* 疑似要素の背景を文字の下・ボタンの背景の上に重ねる */
+  isolation: isolate;
+  /* 角丸からホバー色がはみ出さないようにする */
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-8) var(--space-24);
+  background: var(--color-accent);
+  border: 0;
+  border-radius: var(--radius-8);
+  color: var(--color-surface);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: var(--line-height-normal);
+  text-align: center;
+  cursor: pointer;
+}
+
+/*
+ * ホバー色のスライド
+ * 基準点を左端に固定し、横方向に伸縮させる
+ * - ホバー時: 左から右へ広がる
+ * - 解除時: 右から左へ縮んで元の色に戻る
+ */
+.button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--color-accent-hover);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--motion-duration-button-hover) var(--motion-easing);
+}
+
+@media (hover: hover) {
+  .button:hover::before {
+    transform: scaleX(1);
+  }
+}
+
+.button:focus-visible::before {
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button::before {
+    transition: none;
+  }
+}
+
+.sm {
+  min-height: 48px;
+}
+
+.md {
+  min-height: 50px;
+}
+
+.lg {
+  min-height: 52px;
+}

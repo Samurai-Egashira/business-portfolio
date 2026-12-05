@@ -1,0 +1,47 @@
+.reveal {
+  --reveal-x: 0px;
+  --reveal-y: 0px;
+
+  opacity: 0;
+  transform: translate3d(var(--reveal-x), var(--reveal-y), 0);
+  transition:
+    opacity var(--reveal-duration, var(--motion-duration-reveal)) var(--motion-easing) var(--reveal-delay, 0ms),
+    transform var(--reveal-duration, var(--motion-duration-reveal)) var(--motion-easing) var(--reveal-delay, 0ms);
+}
+
+.reveal[data-reveal='up'] {
+  --reveal-y: var(--motion-distance-y);
+}
+
+.reveal[data-reveal='down'] {
+  --reveal-y: calc(var(--motion-distance-y) * -1);
+}
+
+.reveal[data-reveal='left'] {
+  --reveal-x: calc(var(--motion-distance-x) * -1);
+}
+
+.reveal[data-reveal='right'] {
+  --reveal-x: var(--motion-distance-x);
+}
+
+.reveal[data-revealed] {
+  opacity: 1;
+  transform: none;
+}
+
+/* 動きを減らす設定・印刷時は最初から表示する */
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+@media print {
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
