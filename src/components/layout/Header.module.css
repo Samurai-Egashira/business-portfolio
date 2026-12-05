@@ -1,0 +1,105 @@
+.header {
+  position: relative;
+  z-index: 10;
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: var(--space-16);
+}
+
+.link {
+  color: var(--color-text-primary);
+  font-weight: 500;
+  transition: color var(--motion-duration-hover) ease;
+}
+
+.active {
+  color: var(--color-accent);
+  font-weight: 700;
+}
+
+/* PC ナビ */
+.desktopNav {
+  display: none;
+}
+
+.desktopList {
+  display: flex;
+  align-items: center;
+  gap: var(--space-32);
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+@media (hover: hover) {
+  .link:hover {
+    color: var(--color-accent);
+  }
+}
+
+/* スマホ用メニューボタン */
+.menuButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-8);
+  cursor: pointer;
+}
+
+.menuButton[aria-expanded='true'] {
+  background: var(--color-accent-soft);
+}
+
+/* スマホ用ドロップダウンメニュー（ヘッダー直下に重ねて表示） */
+.mobileNav {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: var(--color-surface);
+  /* ヘッダーの下罫線と重なるため、上罫線で区切りを補う */
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.mobileNav[hidden] {
+  display: none;
+}
+
+.mobileList {
+  padding-block: var(--space-8);
+}
+
+.mobileList li + li {
+  border-top: 1px solid var(--color-border);
+}
+
+.mobileList .link {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding-block: var(--space-8);
+  font-size: 16px;
+}
+
+@media (min-width: 1024px) {
+  .desktopNav {
+    display: block;
+  }
+
+  .menuButton,
+  .mobileNav {
+    display: none;
+  }
+}

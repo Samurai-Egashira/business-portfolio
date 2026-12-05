@@ -1,0 +1,156 @@
+/* Hero */
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-background);
+}
+
+.heroBackground {
+  position: absolute;
+  inset: 0;
+}
+
+.heroBackground::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--overlay-hero-vertical);
+}
+
+/* 読み込み時のフォーカスインの時間（motion-focus-in の --motion-duration を上書き） */
+.heroImage {
+  --motion-duration: var(--motion-duration-hero-image);
+
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+}
+
+.heroInner {
+  position: relative;
+  padding-block: var(--space-32) var(--space-48);
+}
+
+.heroCopy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+}
+
+.heroTitle {
+  --motion-duration: var(--motion-duration-hero-title);
+
+  color: var(--color-surface);
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.heroLead {
+  --motion-duration: var(--motion-duration-hero-lead);
+
+  color: var(--color-on-dark-subtle);
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.heroActions {
+  --motion-duration: var(--motion-duration-hero-actions);
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+/* 見出し・カード・リンクを縦に並べるセクション共通 */
+.stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-24);
+}
+
+.serviceCards,
+.strengthCards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-16);
+  width: 100%;
+}
+
+/* ScrollReveal でカードを包んでも、カードの高さを行内でそろえる */
+.cardItem {
+  display: grid;
+}
+
+/* Case studies */
+.caseStudies {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-24);
+}
+
+.caseStudiesBody {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-24);
+}
+
+.caseStudiesText {
+  color: var(--color-text-secondary);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+@media (min-width: 1024px) {
+  .heroBackground::after {
+    background: var(--overlay-dark-horizontal);
+  }
+
+  .heroInner {
+    padding-block: var(--space-64);
+  }
+
+  .heroCopy {
+    width: 580px;
+  }
+
+  .heroTitle {
+    font-size: 48px;
+    line-height: 1.35;
+  }
+
+  .heroLead {
+    max-width: 560px;
+    font-size: 18px;
+  }
+
+  .heroActions {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+
+  .stack {
+    gap: var(--space-32);
+  }
+
+  /* Figma: 560px × 2列、間隔32px */
+  .serviceCards {
+    grid-template-columns: repeat(2, minmax(0, 560px));
+    gap: var(--space-32);
+  }
+
+  /* コンテンツ幅を均等に3分割 */
+  .strengthCards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-24);
+  }
+
+  .caseStudiesText {
+    font-size: 16px;
+    line-height: var(--line-height-normal);
+  }
+}

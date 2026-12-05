@@ -33,10 +33,8 @@ return (
         <iframe
         src={formUrl} 
         width="100%" 
-        height="900" 
-        frameborder="0" 
-        marginheight="0" 
-        marginwidth="0"
+        height="900"
+        style={{ border: 0 }}
         title="お問い合わせフォーム"
         >
             読み込んでいます…

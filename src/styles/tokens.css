@@ -1,0 +1,96 @@
+/*
+ * デザイントークン
+ * Figma Variables と 1:1 で対応させる。値を変えるときは Figma 側と揃えること。
+ */
+:root {
+  /* color（Figma: color/*） */
+  --color-text-primary: #23221f;
+  --color-text-secondary: #667085;
+  --color-surface: #ffffff;
+  --color-background: #f7f8fa;
+  --color-border: #d7dce2;
+  --color-accent: #315b7c; /* color/accent/provisional */
+  --color-accent-soft: #eaf2f7; /* color/accent-soft/provisional */
+
+  /* space（Figma: space/*） */
+  --space-8: 8px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-48: 48px;
+  --space-64: 64px;
+
+  /* radius（Figma: radius/*） */
+  --radius-8: 8px;
+  --radius-12: 12px;
+
+  /* 以下は Figma のレイヤーに直接指定されている値 */
+  --color-logo: #1f2a44;
+  --color-on-dark-subtle: #ebf2fa;
+
+  --overlay-dark-horizontal: linear-gradient(
+    90deg,
+    rgba(11, 18, 31, 0.91) 0%,
+    rgba(11, 18, 31, 0.84) 38%,
+    rgba(11, 18, 31, 0.73) 48%,
+    rgba(11, 18, 31, 0.3) 60%,
+    rgba(11, 18, 31, 0.06) 76%,
+    rgba(11, 18, 31, 0.04) 100%
+  );
+  --overlay-hero-vertical: linear-gradient(
+    180deg,
+    rgba(11, 18, 31, 0.9) 0%,
+    rgba(11, 18, 31, 0.83) 37%,
+    rgba(11, 18, 31, 0.72) 62%,
+    rgba(11, 18, 31, 0.52) 87%,
+    rgba(11, 18, 31, 0.24) 100%
+  );
+  --overlay-page-vertical: linear-gradient(
+    180deg,
+    rgba(11, 18, 31, 0.91) 0%,
+    rgba(11, 18, 31, 0.83) 29%,
+    rgba(11, 18, 31, 0.71) 65%,
+    rgba(11, 18, 31, 0.39) 83%,
+    rgba(11, 18, 31, 0.2) 100%
+  );
+
+  /* typography */
+  --font-sans: 'Noto Sans JP', sans-serif;
+  --font-logo: 'Nunito', sans-serif;
+  /* Figma の行間 auto（normal）は約1.2倍。ブラウザの normal は Noto Sans JP で約1.45倍になるため数値で指定する */
+  --line-height-normal: 1.2;
+
+  /* layout */
+  --container-max: 1200px;
+  --container-gutter: 16px;
+
+  /* motion（アニメーションの基本値） */
+  --motion-duration-reveal: 700ms;
+  --motion-duration-hero-image: 1200ms;
+  --motion-duration-hero-title: 1000ms;
+  --motion-duration-hero-lead: 800ms;
+  --motion-duration-hero-actions: 700ms;
+  --motion-blur: 10px;
+  --motion-duration-hover: 200ms;
+  --motion-duration-button-hover: 350ms;
+  --motion-distance-y: 32px;
+  --motion-distance-x: 16px; /* スマホでは横移動を抑える。PC は下で上書き */
+  --motion-easing: cubic-bezier(0.22, 1, 0.36, 1);
+  /* フォーカスイン用: 立ち上がりを抑え、時間いっぱいかけてピントを合わせる */
+  --motion-easing-focus-in: cubic-bezier(0.45, 0, 0.55, 1);
+
+  /* ホバー時のボタン背景（アクセント色を少し暗くしたもの） */
+  --color-accent-hover: color-mix(in srgb, var(--color-accent) 82%, #000);
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --motion-distance-x: 32px;
+  }
+}
+
+/*
+ * ブレークポイント: 1024px 以上を PC レイアウトとする。
+ * CSS 変数は @media の条件に使えないため、各ファイルで
+ * @media (min-width: 1024px) と記述する。
+ */

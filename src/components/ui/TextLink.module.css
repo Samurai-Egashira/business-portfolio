@@ -1,0 +1,22 @@
+.link {
+  color: var(--color-accent);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: var(--line-height-normal);
+  /* ホバー時に左から下線を伸ばす */
+  background: linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat;
+  transition:
+    background-size var(--motion-duration-hover) ease,
+    color var(--motion-duration-hover) ease;
+}
+
+@media (hover: hover) {
+  .link:hover {
+    color: var(--color-accent-hover);
+    background-size: 100% 1px;
+  }
+}
+
+.link:focus-visible {
+  background-size: 100% 1px;
+}

@@ -1,0 +1,28 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  flex-shrink: 0;
+  transition: opacity var(--motion-duration-hover) ease;
+}
+
+@media (hover: hover) {
+  .logo:hover {
+    opacity: 0.75;
+  }
+}
+
+.mark {
+  width: 32.5614px;
+  height: 32px;
+}
+
+.name {
+  font-family: var(--font-logo);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 24px;
+  letter-spacing: -0.2px;
+  color: var(--color-logo);
+  white-space: nowrap;
+}

@@ -1,0 +1,25 @@
+.heading {
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.lg {
+  font-size: 28px;
+  line-height: var(--line-height-normal);
+}
+
+.md {
+  font-size: 26px;
+  line-height: 35px;
+}
+
+@media (min-width: 1024px) {
+  .lg {
+    font-size: 34px;
+  }
+
+  .md {
+    font-size: 32px;
+    line-height: 43px;
+  }
+}
