@@ -1,0 +1,17 @@
+/* 下層ページ共通: 見出しと中身を縦に並べる（間隔 SP 16px / PC 24px） */
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+/* ScrollReveal でカードを包んでも、カードの高さを行内でそろえる */
+.revealItem {
+  display: grid;
+}
+
+@media (min-width: 1024px) {
+  .stack {
+    gap: var(--space-24);
+  }
+}

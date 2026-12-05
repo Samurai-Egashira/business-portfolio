@@ -23,6 +23,12 @@
   font-weight: 700;
 }
 
+@media (hover: hover) {
+  .link:hover {
+    color: var(--color-accent);
+  }
+}
+
 /* PC ナビ */
 .desktopNav {
   display: none;
@@ -34,12 +40,6 @@
   gap: var(--space-32);
   font-size: 14px;
   white-space: nowrap;
-}
-
-@media (hover: hover) {
-  .link:hover {
-    color: var(--color-accent);
-  }
 }
 
 /* スマホ用メニューボタン */
@@ -61,20 +61,94 @@
   background: var(--color-accent-soft);
 }
 
-/* スマホ用ドロップダウンメニュー（ヘッダー直下に重ねて表示） */
-.mobileNav {
+/* 24×24 の中に、幅16px・太さ2px の線を y=7 / 12 / 17 に配置（Figma の icon/menu） */
+.menuIcon {
+  position: relative;
+  width: 24px;
+  height: 24px;
+}
+
+.menuBar {
+  position: absolute;
+  left: 4px;
+  width: 16px;
+  height: 2px;
+  background: var(--color-text-primary);
+  border-radius: 1px;
+  transition:
+    transform var(--motion-duration-menu-icon) var(--motion-easing),
+    opacity var(--motion-duration-menu-icon) var(--motion-easing);
+}
+
+.menuBar:nth-child(1) {
+  top: 6px;
+}
+
+.menuBar:nth-child(2) {
+  top: 11px;
+}
+
+.menuBar:nth-child(3) {
+  top: 16px;
+}
+
+/* 開いているときは × に変形する */
+.menuButton.open .menuBar:nth-child(1) {
+  transform: translateY(5px) rotate(45deg);
+}
+
+.menuButton.open .menuBar:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+
+.menuButton.open .menuBar:nth-child(3) {
+  transform: translateY(-5px) rotate(-45deg);
+}
+
+/*
+ * スマホ用ドロップダウンメニュー
+ * 枠（.mobileMenu）ではみ出しを隠し、パネルがヘッダーの裏から下りてくるように見せる。
+ * 背後のコンテンツには重ねて表示するため、ページの位置は動かない。
+ */
+.mobileMenu {
   position: absolute;
   top: 100%;
   left: 0;
   right: 0;
+  overflow: hidden;
+  /* 枠自体は透明なので、閉じている間に背後のクリックを妨げない */
+  pointer-events: none;
+}
+
+/*
+ * 閉じる: 上へ移動しながらフェードアウトし、終わってから visibility を切り替える
+ * （閉じている間は visibility: hidden と inert でクリック・Tab 移動を受け付けない）
+ */
+.mobileNav {
   background: var(--color-surface);
   /* ヘッダーの下罫線と重なるため、上罫線で区切りを補う */
   border-top: 1px solid var(--color-border);
   border-bottom: 1px solid var(--color-border);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(calc(var(--motion-menu-offset) * -1));
+  transition:
+    opacity var(--motion-duration-menu-close) var(--motion-easing-menu-close),
+    transform var(--motion-duration-menu-close) var(--motion-easing-menu-close),
+    visibility 0s linear var(--motion-duration-menu-close);
 }
 
-.mobileNav[hidden] {
-  display: none;
+/* 開く: 上からスライドしながらフェードイン */
+.mobileNav.open {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  pointer-events: auto;
+  transition:
+    opacity var(--motion-duration-menu-open) var(--motion-easing),
+    transform var(--motion-duration-menu-open) var(--motion-easing),
+    visibility 0s;
 }
 
 .mobileList {
@@ -85,6 +159,26 @@
   border-top: 1px solid var(--color-border);
 }
 
+/* 各項目: 閉じるときはパネルが消えきってから初期状態へ戻す（途中で消えないようにする） */
+.mobileItem {
+  opacity: 0;
+  transform: translateX(calc(var(--motion-distance-x) * -1));
+  transition:
+    opacity 0s linear var(--motion-duration-menu-close),
+    transform 0s linear var(--motion-duration-menu-close);
+}
+
+/* 開くときは左から順番にフェードイン */
+.open .mobileItem {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity var(--motion-duration-menu-item) var(--motion-easing)
+      calc(var(--motion-menu-stagger) * var(--item-index)),
+    transform var(--motion-duration-menu-item) var(--motion-easing)
+      calc(var(--motion-menu-stagger) * var(--item-index));
+}
+
 .mobileList .link {
   display: flex;
   align-items: center;
@@ -93,13 +187,23 @@
   font-size: 16px;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .menuBar,
+  .mobileNav,
+  .mobileNav.open,
+  .mobileItem,
+  .open .mobileItem {
+    transition: none;
+  }
+}
+
 @media (min-width: 1024px) {
   .desktopNav {
     display: block;
   }
 
   .menuButton,
-  .mobileNav {
+  .mobileMenu {
     display: none;
   }
 }

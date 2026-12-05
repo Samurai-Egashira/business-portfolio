@@ -17,7 +17,10 @@
   background: var(--overlay-page-vertical);
 }
 
+/* 読み込み時のフォーカスインの時間（motion-focus-in の --motion-duration を上書き） */
 .image {
+  --motion-duration: var(--motion-duration-hero-image);
+
   width: 100%;
   height: 100%;
   max-width: none;
@@ -41,6 +44,8 @@
 }
 
 .title {
+  --motion-duration: var(--motion-duration-hero-title);
+
   color: var(--color-surface);
   font-size: 34px;
   font-weight: 700;
@@ -48,6 +53,8 @@
 }
 
 .lead {
+  --motion-duration: var(--motion-duration-hero-lead);
+
   max-width: 680px;
   margin-inline: auto;
   color: var(--color-on-dark-subtle);

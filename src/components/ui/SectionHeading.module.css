@@ -13,7 +13,23 @@
   line-height: 35px;
 }
 
+.note {
+  display: block;
+  margin-top: 2px;
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 20px;
+}
+
 @media (min-width: 1024px) {
+  .note {
+    display: inline;
+    margin-top: 0;
+    font-size: 16px;
+    line-height: 24px;
+  }
+
   .lg {
     font-size: 34px;
   }
